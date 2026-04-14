@@ -1,0 +1,122 @@
+<Page x:Class="Practice2025One.Pages.ProfilePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Личный кабинет"
+      Loaded="Page_Loaded">
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Вкладки -->
+        <TabControl Grid.Row="0" Margin="20,20,20,0">
+            <TabItem Header="Профиль">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Border Style="{StaticResource CardStyle}"
+                           MaxWidth="550" HorizontalAlignment="Center"
+                           Margin="20">
+                        <StackPanel>
+                            <TextBlock Text="Личный кабинет" 
+                                      Style="{StaticResource HeaderStyle}"
+                                      HorizontalAlignment="Center"/>
+                            
+                            <Label Content="ФИО:"/>
+                            <TextBox x:Name="FullNameTextBox" Margin="0,0,0,15"/>
+                            
+                            <Label Content="Email:"/>
+                            <TextBox x:Name="EmailTextBox" 
+                                    IsReadOnly="True"
+                                    Background="{StaticResource BackgroundBrush}"
+                                    Margin="0,0,0,15"/>
+                            
+                            <Label Content="Телефон:"/>
+                            <TextBox x:Name="PhoneTextBox" Margin="0,0,0,15"/>
+                            
+                            <Label Content="Роль:"/>
+                            <TextBox x:Name="RoleTextBox" 
+                                    IsReadOnly="True"
+                                    Background="{StaticResource BackgroundBrush}"
+                                    Margin="0,0,0,20"/>
+                            
+                            <Button Content="Сохранить изменения" 
+                                   Click="SaveButton_Click"
+                                   Style="{StaticResource SuccessButtonStyle}"
+                                   FontSize="16"
+                                   HorizontalAlignment="Stretch"
+                                   Margin="0,0,0,15"/>
+                            
+                            <TextBlock x:Name="ErrorTextBlock" 
+                                      Style="{StaticResource ErrorTextStyle}"
+                                      Visibility="Collapsed"/>
+                            
+                            <TextBlock x:Name="SuccessTextBlock" 
+                                      Style="{StaticResource SuccessTextStyle}"
+                                      Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            </TabItem>
+            
+            <TabItem Header="История аренд">
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Фильтр по статусу -->
+                    <Border Grid.Row="0" 
+                           Background="{StaticResource SurfaceBrush}" 
+                           Padding="15" 
+                           BorderBrush="{StaticResource DividerBrush}" 
+                           BorderThickness="0,0,0,1"
+                           Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Статус:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <ComboBox x:Name="StatusFilterComboBox" 
+                                     Width="200" Padding="10"
+                                     SelectionChanged="StatusFilterChanged"/>
+                            <Button Content="Сбросить фильтр" 
+                                   Click="ResetStatusFilterButton_Click"
+                                   Padding="10,5" Margin="10,0,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Список аренд -->
+                    <ListView x:Name="ReservationsListView" 
+                             Grid.Row="1"
+                             SelectionMode="Single"
+                             MouseDoubleClick="ReservationsListView_MouseDoubleClick">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Номер аренды" Width="150" DisplayMemberBinding="{Binding ReservationNumber}"/>
+                                <GridViewColumn Header="Экземпляр (инв. номер)" Width="170" DisplayMemberBinding="{Binding RoomNumber}"/>
+                                <GridViewColumn Header="Дата выдачи" Width="120" DisplayMemberBinding="{Binding CheckInDate}"/>
+                                <GridViewColumn Header="Дата возврата" Width="120" DisplayMemberBinding="{Binding CheckOutDate}"/>
+                                <GridViewColumn Header="Дней аренды" Width="100" DisplayMemberBinding="{Binding NumberOfGuests}"/>
+                                <GridViewColumn Header="Статус" Width="150" DisplayMemberBinding="{Binding Status}"/>
+                                <GridViewColumn Header="Стоимость" Width="120" DisplayMemberBinding="{Binding TotalPrice}"/>
+                                <GridViewColumn Header="Действие" Width="120">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="Подробнее"
+                                            Click="ViewDetailsButton_Click"
+                                            Tag="{Binding ReservationID}"
+                                            Style="{StaticResource PrimaryButtonStyle}"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Page>
+

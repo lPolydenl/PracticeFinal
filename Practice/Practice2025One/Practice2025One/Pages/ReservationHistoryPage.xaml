@@ -1,0 +1,80 @@
+<Page x:Class="Practice2025One.Pages.ReservationHistoryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="История аренд"
+      Loaded="Page_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Панель фильтров -->
+        <Border Grid.Row="0" 
+               Background="{StaticResource SurfaceBrush}" 
+               Padding="20" 
+               BorderBrush="{StaticResource DividerBrush}" 
+               BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Text="Фильтр по статусу:" 
+                          VerticalAlignment="Center" 
+                          Margin="0,0,10,0"/>
+                
+                <ComboBox x:Name="StatusFilterComboBox" 
+                         Grid.Column="1"
+                         Width="200" Padding="10"
+                         SelectionChanged="FilterChanged"
+                         Margin="0,0,10,0"/>
+                
+                <Button Grid.Column="2" 
+                       Content="Сбросить фильтр" 
+                       Click="ResetFilterButton_Click"
+                       Padding="10,5"
+                       HorizontalAlignment="Right"/>
+            </Grid>
+        </Border>
+        
+        <!-- ListView с арендами -->
+        <ListView x:Name="ReservationsListView" 
+                 Grid.Row="1"
+                 SelectionMode="Single"
+                 MouseDoubleClick="ReservationsListView_MouseDoubleClick">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Номер аренды" Width="180" DisplayMemberBinding="{Binding ReservationNumber}"/>
+                    <GridViewColumn Header="Дата оформления" Width="150" DisplayMemberBinding="{Binding ReservationDate}"/>
+                    <GridViewColumn Header="Дата выдачи" Width="120" DisplayMemberBinding="{Binding CheckInDate}"/>
+                    <GridViewColumn Header="Дата возврата" Width="120" DisplayMemberBinding="{Binding CheckOutDate}"/>
+                    <GridViewColumn Header="Экземпляр (инв. номер)" Width="170" DisplayMemberBinding="{Binding RoomNumber}"/>
+                    <GridViewColumn Header="Дней аренды" Width="100" DisplayMemberBinding="{Binding NumberOfGuests}"/>
+                    <GridViewColumn Header="Статус" Width="150" DisplayMemberBinding="{Binding Status}"/>
+                    <GridViewColumn Header="Стоимость" Width="120" DisplayMemberBinding="{Binding TotalPrice}"/>
+                    <GridViewColumn Header="Действие" Width="120">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Подробнее"
+                                Click="ViewDetailsButton_Click"
+                                Tag="{Binding ReservationID}"
+                                Padding="10,5"
+                                Background="#2196F3"
+                                Foreground="White"
+                                Cursor="Hand"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Page>
+

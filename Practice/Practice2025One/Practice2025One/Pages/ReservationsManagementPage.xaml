@@ -1,0 +1,86 @@
+<Page x:Class="Practice2025One.Pages.ReservationsManagementPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Управление арендами фильмов"
+      Loaded="Page_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Панель фильтров и управления -->
+        <Border Grid.Row="0" 
+               Background="{StaticResource SurfaceBrush}" 
+               Padding="20" 
+               BorderBrush="{StaticResource DividerBrush}" 
+               BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- Фильтры -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Статус аренды:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <ComboBox x:Name="StatusFilterComboBox" 
+                             Width="200" Padding="10"
+                             SelectionChanged="FilterChanged"/>
+                    <Button Content="Сбросить фильтр" 
+                           Click="ResetFilterButton_Click"
+                           Padding="10,5" Margin="10,0,0,0"/>
+                </StackPanel>
+                
+                <!-- Кнопки управления арендами -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal">
+                    <Button Content="Подтвердить" 
+                           Click="ConfirmReservationButton_Click"
+                           Style="{StaticResource SuccessButtonStyle}"
+                           Margin="0,0,10,0"/>
+                    <Button Content="Отклонить" 
+                           Click="CancelReservationButton_Click"
+                           Style="{StaticResource WarningButtonStyle}"
+                           Margin="0,0,10,0"/>
+                    <Button x:Name="DeleteReservationButton"
+                           Content="Удалить" 
+                           Click="DeleteReservationButton_Click"
+                           Style="{StaticResource DangerButtonStyle}"
+                           Margin="0,0,10,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <ListView x:Name="ReservationsListView" 
+                 Grid.Row="1"
+                 SelectionMode="Single"
+                 MouseDoubleClick="ReservationsListView_MouseDoubleClick">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Номер аренды" Width="180" DisplayMemberBinding="{Binding ReservationNumber}"/>
+                    <GridViewColumn Header="Пользователь" Width="200" DisplayMemberBinding="{Binding UserName}"/>
+                    <GridViewColumn Header="Экземпляр (инв. номер)" Width="170" DisplayMemberBinding="{Binding RoomNumber}"/>
+                    <GridViewColumn Header="Дата выдачи" Width="120" DisplayMemberBinding="{Binding CheckInDate}"/>
+                    <GridViewColumn Header="Дата возврата" Width="120" DisplayMemberBinding="{Binding CheckOutDate}"/>
+                    <GridViewColumn Header="Статус" Width="150" DisplayMemberBinding="{Binding Status}"/>
+                    <GridViewColumn Header="Стоимость" Width="120" DisplayMemberBinding="{Binding TotalPrice}"/>
+                    <GridViewColumn Header="Действие" Width="120">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Подробнее"
+                                Click="ViewDetailsButton_Click"
+                                Tag="{Binding ReservationID}"
+                                Style="{StaticResource PrimaryButtonStyle}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Page>
+

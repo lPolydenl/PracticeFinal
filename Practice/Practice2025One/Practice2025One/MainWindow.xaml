@@ -1,0 +1,83 @@
+<Window x:Class="Practice2025One.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Practice2025One"
+        mc:Ignorable="d"
+        Title="VideoRental — система управления видеопрокатом" 
+        Height="700" Width="1458"
+        MinWidth="1200" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}"
+        Icon="pack://application:,,,/Images/Icon.png">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="15,12">
+            <Border.Effect>
+                <DropShadowEffect Color="Gray" Direction="270" ShadowDepth="2" Opacity="0.3" BlurRadius="5"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Логотип -->
+                <Image Grid.Column="0" 
+                      Source="pack://application:,,,/Images/logo.png"
+                      Width="40" Height="40"
+                      Margin="0,0,15,0"
+                      VerticalAlignment="Center"/>
+                
+                <TextBlock Grid.Column="1" Text="VideoRental — система управления видеопрокатом" 
+                          FontSize="22" FontWeight="Bold" 
+                          Foreground="White" VerticalAlignment="Center"/>
+                
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="UserInfoText" Text="Гость" 
+                              Foreground="White" VerticalAlignment="Center" 
+                              FontSize="14"
+                              Margin="0,0,15,0"/>
+                    <Button x:Name="LogoutButton" Content="Выход" 
+                           Click="LogoutButton_Click" 
+                           Visibility="Collapsed"
+                           Style="{StaticResource DangerButtonStyle}"
+                           Padding="12,8"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Основной контент -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- Меню навигации -->
+            <Border Grid.Column="0" 
+                   BorderBrush="{StaticResource DividerBrush}" 
+                   BorderThickness="0,0,1,0"
+                   Background="{StaticResource SurfaceBrush}">
+                <ListBox x:Name="NavigationMenu" 
+                        SelectionChanged="NavigationMenu_SelectionChanged"
+                        Background="{StaticResource SurfaceBrush}"
+                        BorderThickness="0">
+                </ListBox>
+            </Border>
+            
+            <!-- Frame для страниц -->
+            <Frame x:Name="MainFrame" Grid.Column="1" 
+                  NavigationUIVisibility="Hidden"
+                  Background="{StaticResource BackgroundBrush}"
+                  Loaded="MainFrame_Loaded"/>
+        </Grid>
+    </Grid>
+</Window>

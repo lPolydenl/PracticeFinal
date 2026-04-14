@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="072bc145bed246c2a271215801b14249" Name="Diagram1" ZoomLevel="82">
+        <EntityTypeShape EntityType="VideoRentalSystemModel.Amenities" Width="1.5" PointX="6" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VideoRentalSystemModel.Payments" Width="1.5" PointX="7.5" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="VideoRentalSystemModel.Reservations" Width="1.5" PointX="5.25" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VideoRentalSystemModel.ReservationServices" Width="1.5" PointX="7.5" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="VideoRentalSystemModel.ReservationStatuses" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VideoRentalSystemModel.Reviews" Width="1.5" PointX="10.5" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="VideoRentalSystemModel.Roles" Width="1.5" PointX="0.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VideoRentalSystemModel.RoomAmenities" Width="1.5" PointX="8.25" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="VideoRentalSystemModel.Rooms" Width="1.5" PointX="3" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="VideoRentalSystemModel.RoomStatuses" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VideoRentalSystemModel.RoomTypes" Width="1.5" PointX="0.75" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="VideoRentalSystemModel.Services" Width="1.5" PointX="5.25" PointY="0.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="VideoRentalSystemModel.Users" Width="1.5" PointX="3" PointY="10" IsExpanded="true" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_RoomAmenities_Amenities" ManuallyRouted="false" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_Payments_Reservations" ManuallyRouted="false" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_Reservations_Rooms" ManuallyRouted="false" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_Reservations_Statuses" ManuallyRouted="false" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_Reservations_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_ReservationServices_Reservations" ManuallyRouted="false" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_Reviews_Reservations" ManuallyRouted="false" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_ReservationServices_Services" ManuallyRouted="false" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_Reviews_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_Users_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_RoomAmenities_Rooms" ManuallyRouted="false" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_Rooms_RoomStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="VideoRentalSystemModel.FK_Rooms_RoomTypes" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
